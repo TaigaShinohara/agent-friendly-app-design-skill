@@ -1,5 +1,5 @@
 {
-  "description": "Trigger and behavior checks for agent-friendly-app-design. Run each prompt in a fresh session with the skill installed; check should_trigger and the expected behaviors.",
+  "description": "Trigger and behavior checks for agent-friendly-app-design-skill. Run each prompt in a fresh session with the skill installed; check should_trigger and the expected behaviors.",
   "cases": [
     {"id": "t1", "prompt": "この Android アプリを AI が操作できるように、まず CLI で読み取れる機能を監査して", "should_trigger": true,
      "expect": ["現在レベルと目標レベルを判定する", "読み取り（status/list/get/history/doctor）から始める計画を出す", "書き込み経路は実装せず、監査で止まる"]},
