@@ -6,39 +6,47 @@
 
 ## 特徴
 
-- **到達レベル L0〜L4**：GUI のみ（L0）から自律運用（L4）まで。既定の目標は L2（操作可能）で、全アプリを最初から最高レベルにしない
-- **操作カタログが正本**：全操作を棚卸しし、機械経路か人間専用かを先に決めてから実装する
-- **CLI 契約**：サブコマンド構成、`--help`、共通フラグ（`--json` / `--dry-run` / `--yes` / `--idempotency-key`）、統一した終了コードと JSON の成功・失敗形式、安定 ID
+- **到達レベル L0〜L4**：GUI のみ（L0）から自律運用（L4）まで。既定の目標は L2 で、全アプリを最初から最高レベルにしない
+- **操作カタログが正本**：全操作を棚卸しし、機械経路か人間専用かを先に決めてから実装する（テンプレート付き）
+- **CLI 契約**：サブコマンド、共通フラグ、統一した終了コード（競合・タイムアウト・部分成功を含む）、JSON の成功・失敗形式、安定 ID、ページネーション、非対話の保証、冪等性、楽観ロック、`schema` による自己記述
+- **セキュリティ**：出力内の自由記述を信頼しないデータとして扱う（プロンプトインジェクション対策）、秘密情報の入出力、最小権限、監査ログ、公開範囲
 - **検証可能性**：ドライラン、`verify`、テスト用シードとリセット、決定的モード、履歴による結果回収
-- **MCP 層**：CLI の上に被せる AI 専用の玄関。コマンド＝ツール、読み取り＝リソース、スキーマは CLI 側を単一の正本にして二重管理しない。L4 の条件の 1 つ
+- **MCP 層**：CLI の上に被せる AI 専用の玄関。読み取りは読み取り専用ツール、注釈で破壊性を表し、スキーマは CLI 側を単一の正本にする。レベルとは独立の層
 - **SDK 層は作らないのが既定**：作る条件を 3 つに限定し、作る場合も主言語 1 つだけ
-- **GUI しかない機能の正直な仕分け**：機械化できる（A）／画面まで案内（B）／人間専用（C）。権限ダイアログや身体感覚の判定は無理に自動化しない
-- **後付け手順**：既存アプリは読み取り（`status` → `list` / `get` → `history` / `doctor`）から段階的に
+- **GUI しかない機能の正直な仕分け**：機械化できる（A）／画面まで案内（B）／人間専用（C）
+- **後付け手順**：既存アプリは読み取りから段階的に。書き込み経路を開く前に承認ゲートを置く
 
 ## 構成
 
 | ファイル | 内容 |
 | --- | --- |
-| `skills/agent-friendly-app-design/SKILL.md` | スキル本体（核、到達レベル、CLI 契約、MCP 層、SDK 層、進め方） |
-| `skills/agent-friendly-app-design/references/checklist.md` | 監査〜実装のチェックリストと `agent-manifest.json` の様式 |
-| `skills/agent-friendly-app-design/references/platform-patterns.md` | Android / Flutter / Web・Space / スクリプト別の実現方法と MCP の置き方 |
-| `skills/agent-friendly-app-design/references/kikkake-worked-example.md` | 実アプリへの当てはめ例（監査と段階計画） |
-| `skills/agent-friendly-app-design/templates/agent-guide-template.md` | アプリに同梱する AI 向けガイド（AGENT_GUIDE）の雛形 |
-| `skills/agent-friendly-app-design/skill.yaml` | Muse 用スキル定義 |
-| `skills/agent-friendly-app-design/agents/openai.yaml` | Codex 用インターフェース定義 |
+| `skills/agent-friendly-app-design/SKILL.md` | スキル本体（核、到達レベル、契約の要点、セキュリティ、進め方） |
+| `references/cli-contract.md` | CLI 契約の詳細（フラグ、出力、終了コード、非対話、ページネーション、冪等性、競合制御） |
+| `references/security.md` | セキュリティ（インジェクション、秘密情報、権限、監査ログ、公開範囲） |
+| `references/mcp-and-sdk.md` | MCP 層と SDK 層 |
+| `references/checklist.md` | 監査〜実装のチェックリスト |
+| `references/platform-patterns.md` | Android / Flutter / Web / スクリプト別の実現方法と MCP の置き方 |
+| `references/kikkake-worked-example.md` | 実アプリへの机上監査の例 |
+| `templates/agent-operations-template.md` | 操作カタログの雛形 |
+| `templates/agent-guide-template.md` | AI 向けガイド（AGENT_GUIDE）の雛形 |
+| `templates/agent-manifest.template.json` | 機械可読な目録の雛形 |
+| `scripts/validate_manifest.py` | マニフェストの検証（標準ライブラリのみ） |
+| `scripts/check_sync.py` | `SKILL.md` と `skill.yaml` の description 同期検査 |
+| `evals/evals.json` | 発動すべき／すべきでない依頼例と期待動作 |
+| `skill.yaml` / `agents/openai.yaml` | Muse／Codex 用の定義（任意） |
 
 ## インストール
 
-このリポジトリを取得し、`skills/agent-friendly-app-design/` をフォルダごと次の保存先に置きます。スキル本体と補助資料を同じフォルダに入れておくと、スキルからチェックリストやテンプレートを参照できます。
+このリポジトリを取得し、`skills/agent-friendly-app-design/` をフォルダごとスキルの保存先に置きます。本体と補助資料を同じフォルダに入れておくと、チェックリストやテンプレートを参照できます。
 
-| ツール | このマシンの個人用保存先 |
+| ツール | 個人用保存先の例 |
 | --- | --- |
-| [Codex](https://learn.chatgpt.com/docs/build-skills)、[Cursor](https://cursor.com/docs/skills)、[Devin Local](https://docs.devin.ai/desktop/devin-local/customizations)、[Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.agents/skills/` |
-| [GitHub Copilot CLI / VS Code](https://docs.github.com/en/copilot/reference/customization-cheat-sheet) | `~/.agents/skills/` または `~/.copilot/skills/` のいずれか |
-| [Antigravity](https://antigravity.google/docs/skills) | `~/.gemini/config/skills/` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` |
+| Codex、Cursor、Devin Local、Gemini CLI | `~/.agents/skills/` |
+| GitHub Copilot CLI / VS Code | `~/.agents/skills/` または `~/.copilot/skills/` |
+| Antigravity | `~/.gemini/config/skills/` |
+| Claude Code | `~/.claude/skills/` |
 
-macOS / Linux で共通の個人用保存先に初めて導入する例です。
+保存先は各ツールの版によって変わるため、**導入前に各ツールの公式ドキュメントで確認してください**（この表は作者が公式情報で再確認していない箇所を含みます）。
 
 ```sh
 git clone --depth 1 https://github.com/TaigaShinohara/agent-friendly-app-design-skill.git
@@ -52,9 +60,15 @@ cp -R agent-friendly-app-design-skill/skills/agent-friendly-app-design "$HOME/.a
 
 「このアプリを AI が操作できるように、まず CLI で読み取れる機能を監査して」などと依頼します。明示的に使う場合は Codex で `$agent-friendly-app-design`、Antigravity・Cursor・Claude Code で `/agent-friendly-app-design` を入力します。新規アプリの設計と既存アプリの監査に使えます。
 
-## 実証
+## 検証の状況
 
-Android アプリ「きっかけ」（TaigaShinohara/kikkake、自動化アプリ）へ実際に当てはめ、現状レベル判定（L0）と弱点の特定（ID の振り直し、履歴の非構造化、結果の Toast 依存）、L1→L2→L3→MCP 橋渡しの段階計画までを作成して検証しています。詳細は [きっかけへの当てはめ](skills/agent-friendly-app-design/references/kikkake-worked-example.md) を参照してください。
+- Android アプリ「きっかけ」（TaigaShinohara/kikkake）への**机上監査**を 1 件作成しています（現状 L0 の判定、弱点の特定、段階計画）。実装と実機確認は未実施で、実現性が未確認の点は「要確認」と明記しています。詳細は [きっかけの机上監査](skills/agent-friendly-app-design/references/kikkake-worked-example.md)。
+- `evals/evals.json` に、発動すべき依頼と発動すべきでない依頼を載せています。
+- `python3 skills/agent-friendly-app-design/scripts/validate_manifest.py <manifest>` と `scripts/check_sync.py` は動作確認済みです。
+
+## 開発メモ
+
+- `description` の正本は `SKILL.md` の frontmatter です。`skill.yaml` と揃え、`scripts/check_sync.py` で検査します。
 
 ## License
 

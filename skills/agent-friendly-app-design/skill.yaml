@@ -1,5 +1,6 @@
+# Muse 用の定義。description は SKILL.md の frontmatter と同一に保つ（scripts/check_sync.py で検査）。
 name: "agent_friendly_app_design"
 title: "AIが使えるアプリ設計（Agent-Friendly App Design）"
-description: "自作アプリをAIエージェントがGUIなしで確実に操作・検証できるようにする。CLI・JSON入出力・安定ID・状態読み取り・ドライラン・検証コマンド・AI向け同梱ドキュメントに加え、その上に被せるMCP層と、作らないのが既定のSDK層の設計指針と、既存アプリへの後付け手順を正本化する。"
+description: "Use when designing, auditing, or implementing a self-built app so AI agents can operate and verify it without driving the GUI — CLI, JSON I/O, stable IDs, status reads, dry-run, verify, agent guide/manifest, MCP layer, SDK need. 自作アプリを AI エージェントが GUI なしで操作・検証できるように設計・監査・実装するときに使う（CLI 対応、JSON 入出力、安定 ID、状態確認、ドライラン、verify、MCP、SDK の要否）。外部サービスへの接続や、単なる REST API 設計には使わない。"
 category: "Design"
 include_in_prompt: true

@@ -1,0 +1,36 @@
+{
+  "app": "<app-name>",
+  "app_version": "0.0.0",
+  "schema_version": 1,
+  "agent_level": 2,
+  "guide": "docs/AGENT_GUIDE.md",
+  "operations_catalog": "docs/AGENT_OPERATIONS.md",
+  "commands": [
+    {"name": "status", "kind": "read", "json": true},
+    {"name": "list", "kind": "read", "json": true, "paginated": true},
+    {"name": "get", "kind": "read", "json": true},
+    {"name": "create", "kind": "write", "json": true, "dry_run": true, "idempotent": true, "destructive": false},
+    {"name": "delete", "kind": "write", "json": true, "dry_run": true, "idempotent": true, "destructive": true, "requires_yes": true}
+  ],
+  "exit_codes": {"0": "ok", "1": "invalid_input", "2": "app_failure", "3": "permission", "4": "not_found", "5": "conflict", "6": "timeout", "7": "partial"},
+  "error_codes": ["invalid_argument", "unsupported_flag", "confirmation_required", "permission_missing", "scope_denied", "not_found", "conflict", "version_mismatch", "idempotency_key_reuse", "precondition_failed", "timeout", "partial_failure", "internal_error"],
+  "security": {
+    "scopes": ["read", "write", "destructive"],
+    "default_scope": "read",
+    "untrusted_fields": ["name", "note"],
+    "audit_log": false
+  },
+  "human_only": [
+    {"operation": "os-permission-grant", "reason": "OS dialog requires the user"}
+  ],
+  "mcp": {
+    "available": false,
+    "transport": null,
+    "endpoint": null,
+    "tools_generated_from": "cli-schema"
+  },
+  "sdk": {
+    "available": false,
+    "language": null
+  }
+}
