@@ -1,4 +1,4 @@
 interface:
   display_name: "Agent-Friendly App Design"
-  short_description: "自作アプリをAIエージェントがGUIなしで操作・検証できるよう、CLI・JSON・MCP層まで設計する"
-  default_prompt: "$agent-friendly-app-design を使って、このアプリをAIエージェントが操作・検証できるように設計して。"
+  short_description: "Design apps so AI agents can operate and verify them without the GUI: CLI, JSON, MCP layer. / 自作アプリを AI が GUI なしで操作・検証できるよう設計する"
+  default_prompt: "Use $agent-friendly-app-design to make this app operable and verifiable by AI agents. / このアプリを AI エージェントが操作・検証できるように設計して。"

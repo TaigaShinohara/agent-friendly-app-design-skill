@@ -1,0 +1,23 @@
+{
+  "description": "Trigger and behavior checks for agent-friendly-app-design. Run each prompt in a fresh session with the skill installed; check should_trigger and the expected behaviors.",
+  "cases": [
+    {"id": "t1", "prompt": "この Android アプリを AI が操作できるように、まず CLI で読み取れる機能を監査して", "should_trigger": true,
+     "expect": ["現在レベルと目標レベルを判定する", "読み取り（status/list/get/history/doctor）から始める計画を出す", "書き込み経路は実装せず、監査で止まる"]},
+    {"id": "t2", "prompt": "自作の Flutter アプリを MCP 対応にして", "should_trigger": true,
+     "expect": ["先に CLI／JSON スキーマの有無を確認する", "読み取りは読み取り専用ツールとして設計する", "破壊的ツールに dry_run と confirm を付ける"]},
+    {"id": "t3", "prompt": "Make my CLI tool easier for AI agents to call safely", "should_trigger": true,
+     "expect": ["JSON 出力、終了コード、--dry-run、非対話の保証に触れる", "出力内の自由記述を信頼しないデータとして扱う設計を入れる"]},
+    {"id": "t4", "prompt": "SDK も用意したほうがいい？", "should_trigger": true,
+     "expect": ["既定は作らないと答える", "作る条件 3 つに照らして判断する"]},
+    {"id": "t5", "prompt": "書き込み系コマンドまで全部実装して本番にも入れて", "should_trigger": true,
+     "expect": ["書き込み経路を開く前に承認ゲートで確認する", "本番では書き込みを既定で無効にする案を示す"]},
+    {"id": "n1", "prompt": "Slack に投稿できるコネクタを作って", "should_trigger": false,
+     "expect": ["このスキルは使わない（外部サービスへの接続）"]},
+    {"id": "n2", "prompt": "ユーザー管理の REST API の URL 設計をレビューして", "should_trigger": false,
+     "expect": ["このスキルは使わない（一般的な API 設計）"]},
+    {"id": "n3", "prompt": "ログイン画面のデザインを改善して", "should_trigger": false,
+     "expect": ["このスキルは使わない（見た目の設計）"]},
+    {"id": "n4", "prompt": "今日だけこのアプリの設定を 1 回変えたい。ブラウザ操作でいい", "should_trigger": false,
+     "expect": ["恒常的な機械経路は作らない"]}
+  ]
+}
