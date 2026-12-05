@@ -20,7 +20,7 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| `skills/agent-friendly-app-design/SKILL.md` | スキル本体（核、到達レベル、契約の要点、セキュリティ、進め方） |
+| `skills/agent-friendly-app-design-skill/SKILL.md` | スキル本体（核、到達レベル、契約の要点、セキュリティ、進め方） |
 | `references/cli-contract.md` | CLI 契約の詳細（フラグ、出力、終了コード、非対話、ページネーション、冪等性、競合制御） |
 | `references/security.md` | セキュリティ（インジェクション、秘密情報、権限、監査ログ、公開範囲） |
 | `references/mcp-and-sdk.md` | MCP 層と SDK 層 |
@@ -37,7 +37,7 @@
 
 ## インストール
 
-このリポジトリを取得し、`skills/agent-friendly-app-design/` をフォルダごとスキルの保存先に置きます。本体と補助資料を同じフォルダに入れておくと、チェックリストやテンプレートを参照できます。
+このリポジトリを取得し、`skills/agent-friendly-app-design-skill/` をフォルダごとスキルの保存先に置きます。本体と補助資料を同じフォルダに入れておくと、チェックリストやテンプレートを参照できます。
 
 | ツール | 個人用保存先の例 |
 | --- | --- |
@@ -51,20 +51,20 @@
 ```sh
 git clone --depth 1 https://github.com/TaigaShinohara/agent-friendly-app-design-skill.git
 mkdir -p "$HOME/.agents/skills"
-cp -R agent-friendly-app-design-skill/skills/agent-friendly-app-design "$HOME/.agents/skills/"
+cp -R agent-friendly-app-design-skill/skills/agent-friendly-app-design-skill "$HOME/.agents/skills/"
 ```
 
 導入後は新しいチャットを開いて呼び出します。GitHub.com 上の Copilot で使うプロジェクトでは、そのプロジェクトの `.github/skills/` にスキルを追加します。
 
 ## 使い方
 
-「このアプリを AI が操作できるように、まず CLI で読み取れる機能を監査して」などと依頼します。明示的に使う場合は Codex で `$agent-friendly-app-design`、Antigravity・Cursor・Claude Code で `/agent-friendly-app-design` を入力します。新規アプリの設計と既存アプリの監査に使えます。
+「このアプリを AI が操作できるように、まず CLI で読み取れる機能を監査して」などと依頼します。明示的に使う場合は Codex で `$agent-friendly-app-design-skill`、Antigravity・Cursor・Claude Code で `/agent-friendly-app-design-skill` を入力します。新規アプリの設計と既存アプリの監査に使えます。
 
 ## 検証の状況
 
-- Android アプリ「きっかけ」（TaigaShinohara/kikkake）への**机上監査**を 1 件作成しています（現状 L0 の判定、弱点の特定、段階計画）。実装と実機確認は未実施で、実現性が未確認の点は「要確認」と明記しています。詳細は [きっかけの机上監査](skills/agent-friendly-app-design/references/kikkake-worked-example.md)。
+- Android アプリ「きっかけ」（TaigaShinohara/kikkake）への**机上監査**を 1 件作成しています（現状 L0 の判定、弱点の特定、段階計画）。実装と実機確認は未実施で、実現性が未確認の点は「要確認」と明記しています。詳細は [きっかけの机上監査](skills/agent-friendly-app-design-skill/references/kikkake-worked-example.md)。
 - `evals/evals.json` に、発動すべき依頼と発動すべきでない依頼を載せています。
-- `python3 skills/agent-friendly-app-design/scripts/validate_manifest.py <manifest>` と `scripts/check_sync.py` は動作確認済みです。
+- `python3 skills/agent-friendly-app-design-skill/scripts/validate_manifest.py <manifest>` と `scripts/check_sync.py` は動作確認済みです。
 
 ## 開発メモ
 

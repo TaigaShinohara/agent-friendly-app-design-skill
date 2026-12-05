@@ -1,5 +1,5 @@
 ---
-name: agent-friendly-app-design
+name: agent-friendly-app-design-skill
 description: Use when designing, auditing, or implementing a self-built app so AI agents can operate and verify it without driving the GUI — CLI, JSON I/O, stable IDs, status reads, dry-run, verify, agent guide/manifest, MCP layer, SDK need. 自作アプリを AI エージェントが GUI なしで操作・検証できるように設計・監査・実装するときに使う（CLI 対応、JSON 入出力、安定 ID、状態確認、ドライラン、verify、MCP、SDK の要否）。外部サービスへの接続や、単なる REST API 設計には使わない。
 license: MIT
 metadata:
